@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب عرض سعر – طاقة شمسية</title>
+<meta name="description" content="أجب عن أسئلة بسيطة وارفع فاتورة الكهرباء لنجهز لك عرض سعر لنظام طاقة شمسية.">
+<meta property="og:title" content="طلب عرض سعر – نظام طاقة شمسية">
+<meta property="og:description" content="أسئلة بسيطة (حوالي 3 دقائق) + رفع فاتورة الكهرباء وصور الموقع.">
+<meta name="theme-color" content="#0f2131">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, premium utility – a solar engineer's intake sheet that a homeowner enjoys filling.
+   IDEA: dawn over a rooftop array – the day's first sun hitting the panels; the form is the sheet you hand the engineer.
+   PICTURE: full-bleed dawn sky with a rising sun and a rooftop of glinting panels; option tiles carry small line icons.
+   COLOUR+TYPE: night-blue sky #0f2131, sunrise orange #f0641e, warm paper #f6f2ec; Readex Pro throughout.
+   LAYOUT: hero band → overlapping sheet; desktop adds a sticky step rail beside the form; phones get a sticky progress strip. */
+:root{--ink:#14202b;--ink2:#26343f;--muted:#66717d;--line:#e5dfd7;--paper:#f6f2ec;--card:#fff;--sun:#f0641e;--sun-d:#d6520f;--gold:#ffb22e;--tint:#fff1e6;--night:#0f2131;--ok:#12764a;--bad:#c2311d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;font:16px/1.65 "Readex Pro","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V11l5 3v-3l5 3v-3l5 3V4h3v16z"/><path d="M7 17h2M12 17h2"/></symbol>
+  <symbol id="i-farm" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4-3 6.5-7.5 6.5z"/><path d="M12 14.5c0-3-2.2-5.5-6.5-5.5 0 3.2 2.3 5.5 6.5 5.5z"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-gov" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5z"/><path d="M6 10.5v6M10 10.5v6M14 10.5v6M18 10.5v6"/><path d="M4 17.5h16M3 20.5h18"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M2.5 12L12 4.5l9.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M8 9.2l4-3.2 4 3.2" stroke-width="3.2" stroke-dasharray="2.2 1.2"/></symbol>
+  <symbol id="i-land" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 14.5L9 8h11l-4 6.5z"/><path d="M8 14.5V20M15 14.5V20"/></symbol>
+  <symbol id="i-carport" viewBox="0 0 24 24"><path d="M3 8.5l18-3.5"/><path d="M5 8v12M19 5.4V20"/><path d="M7.5 17.5h9l-1.4-3.6H8.9z"/><path d="M9 19.5h.01M15 19.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-concrete" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9" rx="1.5"/><path d="M7 11h.01M12 13.5h.01M16.5 10.5h.01M9.5 14h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-metal" viewBox="0 0 24 24"><path d="M3 9c1.5-2.2 3-2.2 4.5 0s3 2.2 4.5 0 3-2.2 4.5 0 3 2.2 4.5 0"/><path d="M3 15c1.5-2.2 3-2.2 4.5 0s3 2.2 4.5 0 3-2.2 4.5 0 3 2.2 4.5 0"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-billdown" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5c0-8.5 5-14.5 15-14.5 0 10.5-6.5 15-14 15"/><path d="M5 19.5l7.5-7.5"/></symbol>
+  <symbol id="i-batt" viewBox="0 0 24 24"><rect x="3" y="7" width="15.5" height="10" rx="2"/><path d="M21 10.5v3"/><path d="M6.5 10v4M10 10v4"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-meter" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l3.6-4.8"/><path d="M4 20.5h16"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11.5H4z"/><circle cx="12" cy="13.3" r="3.5"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<style>
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:radial-gradient(70% 120% at 72% 105%,rgba(255,138,61,.55) 0%,rgba(255,138,61,0) 60%),linear-gradient(180deg,#0b1a28 0%,#13293d 55%,#29415a 100%);overflow:hidden}
+.topbar{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.brand .ic{width:30px;height:30px;color:var(--gold);stroke-width:2}
+#lang{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 18px;min-height:42px;cursor:pointer;backdrop-filter:blur(4px)}
+#lang:hover{background:rgba(255,255,255,.14)}
+.heroin{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:18px 20px 120px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{margin:0 0 12px;font-size:clamp(30px,4.6vw,48px);line-height:1.12;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0;color:#cfd8e2;font-size:17px;max-width:46ch;font-weight:300}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 12px;font-size:14px}
+.facts .ic{width:18px;height:18px;color:var(--gold)}
+.scene{display:block;width:100%;height:auto;margin-bottom:-40px}
+@media(max-width:900px){
+  .heroin{grid-template-columns:1fr;padding:4px 20px 70px;gap:0}
+  .scene{margin:6px -20px -70px;width:calc(100% + 40px);max-height:210px}
+  .hero p{font-size:16px}
+}
+
+/* ---------- layout ---------- */
+.shell{max-width:1100px;margin:-80px auto 0;padding:0 20px 60px;position:relative;z-index:3;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:-34px;padding:0 12px 48px}.side{display:none}}
+.side{position:sticky;top:20px;background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(15,33,49,.10)}
+.rail{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail button{width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;background:transparent;border-radius:12px;text-align:start;cursor:default;color:var(--muted);font-size:15px}
+.rail .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:14px;font-weight:600;flex:none;background:#fff}
+.rail .n .ic{width:16px;height:16px;stroke-width:2.4}
+.rail .past{color:var(--ink);cursor:pointer}.rail .past:hover{background:var(--paper)}
+.rail .past .n{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail .now{color:var(--ink);font-weight:600;background:var(--tint)}
+.rail .now .n{border-color:var(--sun);color:var(--sun);box-shadow:0 0 0 4px rgba(240,100,30,.15)}
+.trust{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:10px;font-size:14px;color:var(--muted)}
+.trust li{display:flex;gap:10px;align-items:flex-start}
+.trust .ic{width:20px;height:20px;color:var(--sun)}
+
+.sheet{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(15,33,49,.10)}
+.mprog{display:none}
+@media(max-width:900px){
+  .mprog{display:block;position:sticky;top:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:18px 18px 0 0;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+  .mprog .bars{display:flex;gap:5px}
+  .mprog .bars i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+  .mprog .bars i.on{background:var(--sun)}.mprog .bars i.past{background:var(--ink)}
+  .mprog p{margin:7px 0 0;font-size:13px;color:var(--muted)}
+  .mprog b{color:var(--ink);font-weight:600}
+}
+#f{padding:30px 34px 30px}
+@media(max-width:600px){#f{padding:20px 16px 24px}}
+.kick{font-size:14px;color:var(--sun-d);font-weight:600;margin:0}
+#f h2{margin:2px 0 4px;font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:700}
+.hint{color:var(--muted);margin:0 0 26px;max-width:62ch}
+</style>
+
+<header class="hero">
+  <div class="topbar">
+    <div class="brand"><svg class="ic"><use href="#i-sun"/></svg><span id="brand"></span></div>
+    <button id="lang" type="button">English</button>
+  </div>
+  <div class="heroin">
+    <div>
+      <h1 id="h1">اطلب عرض سعر <em>لنظام طاقة شمسية</em></h1>
+      <p data-k="intro">أجب عن أسئلة بسيطة وارفع صورة فاتورة الكهرباء إن وجدت.</p>
+      <ul class="facts">
+        <li><svg class="ic"><use href="#i-clock"/></svg><span data-k="f1"></span></li>
+        <li><svg class="ic"><use href="#i-yes"/></svg><span data-k="f2"></span></li>
+        <li><svg class="ic"><use href="#i-bill"/></svg><span data-k="f3"></span></li>
+      </ul>
+    </div>
+    <svg class="scene" viewBox="0 0 560 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".3" stop-color="#ff9a4d" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f93e6"/><stop offset=".55" stop-color="#2a5ea8"/><stop offset="1" stop-color="#1a3c73"/></linearGradient>
+        <linearGradient id="g-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe3a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+        <g id="pv">
+          <path d="M0 0h52l-13 26H-13z" fill="url(#g-pv)"/>
+          <path d="M17.3 0L4.3 26M34.7 0l-13 26M-6.5 13h52" stroke="#9cc8f7" stroke-width=".7" opacity=".55"/>
+          <path d="M0 0h52l-13 26H-13z" fill="none" stroke="#b9dbff" stroke-width=".9" opacity=".7"/>
+          <path d="M-13 26h52v3h-52z" fill="#0c1b2b"/>
+          <path d="M2 29v12M32 29v12" stroke="#5b6b7c" stroke-width="2.4"/>
+        </g>
+      </defs>
+      <circle cx="400" cy="170" r="190" fill="url(#g-glow)"/>
+      <circle cx="400" cy="170" r="50" fill="#ffc24a"/>
+      <circle cx="400" cy="170" r="50" fill="none" stroke="#ffe3a0" stroke-width="2" opacity=".6"/>
+      <g fill="#1a3249">
+        <rect x="0" y="150" width="46" height="90"/><rect x="52" y="128" width="34" height="112"/><rect x="92" y="164" width="58" height="76"/>
+        <rect x="470" y="140" width="40" height="100"/><rect x="514" y="118" width="46" height="122"/><rect x="300" y="186" width="60" height="54"/>
+      </g>
+      <g fill="#ffcf73" opacity=".55"><rect x="60" y="140" width="5" height="7"/><rect x="72" y="158" width="5" height="7"/><rect x="522" y="132" width="5" height="7"/><rect x="536" y="150" width="5" height="7"/><rect x="10" y="166" width="5" height="7"/></g>
+      <rect x="0" y="232" width="560" height="68" fill="#0d1d2c"/>
+      <rect x="0" y="226" width="560" height="8" fill="#1d3650"/>
+      <g transform="translate(40 156)">
+        <use href="#pv"/><use href="#pv" x="62"/><use href="#pv" x="124"/><use href="#pv" x="186"/><use href="#pv" x="248"/><use href="#pv" x="310"/><use href="#pv" x="372"/>
+      </g>
+      <g transform="translate(14 192)">
+        <use href="#pv"/><use href="#pv" x="62"/><use href="#pv" x="124"/><use href="#pv" x="186"/><use href="#pv" x="248"/><use href="#pv" x="310"/><use href="#pv" x="372"/><use href="#pv" x="434"/>
+      </g>
+      <rect class="shine" x="-120" y="150" width="120" height="80" fill="url(#g-shine)" opacity=".55" transform="skewX(-26)"/>
+    </svg>
+  </div>
+</header>
+<style>
+.shine{animation:shine 6s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:skewX(-26deg) translateX(0)}55%,100%{transform:skewX(-26deg) translateX(760px)}}
+
+/* ---------- questions ---------- */
+.q{margin:0 0 28px}
+.q[hidden]{display:none}
+.t{display:block;font-weight:600;font-size:17px;margin:0 0 4px;line-height:1.45}
+.req{color:var(--sun)}
+.h{font-size:14px;color:var(--muted);margin:0 0 10px}
+.t+.opts,.t+input,.t+select,.t+textarea,.t+.drop{margin-top:10px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:54px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fcfbf9;font-size:16px;transition:border-color .15s,box-shadow .15s,background .15s}
+textarea{resize:vertical;min-height:110px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#66717d 50%),linear-gradient(135deg,#66717d 50%,transparent 50%);background-size:6px 6px;background-repeat:no-repeat;background-position:left 22px center,left 16px center;padding-inline-end:16px}
+[dir=ltr] select{background-position:right 16px center,right 22px center}
+input:hover,select:hover,textarea:hover{border-color:#cfc6bb}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sun);background:#fff;box-shadow:0 0 0 4px rgba(240,100,30,.14)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+
+.opts{display:grid;gap:10px}
+.opts.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opts.rows{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media(max-width:600px){.opts.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.rows{grid-template-columns:1fr}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;pointer-events:none}
+.oc{position:relative;display:flex;align-items:center;gap:12px;height:100%;min-height:56px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;line-height:1.4}
+.tiles .oc{flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:104px;padding:16px 10px}
+.oc .ic{width:30px;height:30px;color:#7b8590}
+.rows .oc .ic{width:24px;height:24px}
+.oc b{font-weight:500;font-size:15px}
+.oc:hover{border-color:#cdbfb1;transform:translateY(-1px);box-shadow:0 4px 14px rgba(20,32,43,.06)}
+.tick{position:absolute;top:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.tick .ic{width:14px;height:14px;stroke-width:3;color:#fff}
+.rows .tick{position:static;margin-inline-start:auto;flex:none}
+.opt input:checked+.oc{border-color:var(--sun);background:var(--tint);box-shadow:inset 0 0 0 1px var(--sun)}
+.opt input:checked+.oc .ic{color:var(--sun-d)}
+.opt input:checked+.oc b{font-weight:600}
+.opt input:checked+.oc .tick{opacity:1;transform:none}
+.opt input:focus-visible+.oc{box-shadow:0 0 0 4px rgba(240,100,30,.3)}
+.lvl{display:inline-flex;align-items:flex-end;gap:2px;height:22px;width:28px;flex:none}
+.lvl i{flex:1;border-radius:1.5px;background:#e3ddd5}
+.lvl i.on{background:#8c96a0}
+.opt input:checked+.oc .lvl i.on{background:var(--sun)}
+.err{color:var(--bad);font-size:14px;margin-top:6px;display:flex;gap:6px;align-items:center}
+.err:empty{display:none}
+.q.bad input[type=text],.q.bad input[type=tel],.q.bad input[type=email],.q.bad select,.q.bad .oc{border-color:var(--bad)}
+
+/* uploads */
+.drop{position:relative;display:flex;align-items:center;gap:16px;padding:20px;border:2px dashed #d8cec2;border-radius:16px;background:#fcfaf7;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop:focus-within,.drop.over{border-color:var(--sun);background:var(--tint)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop .bubble{width:52px;height:52px;border-radius:16px;background:var(--sun);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(240,100,30,.3)}
+.drop .bubble .ic{width:26px;height:26px}
+.drop b{display:block;font-weight:600}
+.drop small{color:var(--muted);font-size:14px}
+.files{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.files:empty{display:none}
+.files li{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.files .th{display:grid;place-items:center;aspect-ratio:4/3;background:#f1ede7;color:var(--muted);font-weight:700;font-size:13px}
+.files img{width:100%;height:100%;object-fit:cover;display:block}
+.files .meta{padding:6px 8px;font-size:12px;line-height:1.35}
+.files .fn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .fs{color:var(--muted);white-space:nowrap}
+.rm{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(20,32,43,.72);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.rm:hover{background:var(--bad)}
+.rm::after{content:"";position:absolute;inset:-6px}
+
+/* buttons */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:0 26px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+.b .ic{width:20px;height:20px}
+[dir=rtl] .b .ic.fwd{transform:scaleX(-1)}
+.b:active{transform:translateY(1px)}
+.b:focus-visible{outline:3px solid rgba(240,100,30,.45);outline-offset:2px}
+.b:disabled{opacity:.6;cursor:wait}
+.pri{background:var(--ink);color:#fff}.pri:hover{background:var(--ink2)}
+.ghost{background:transparent;color:var(--muted);padding:0 14px}.ghost:hover{color:var(--ink);background:var(--paper)}
+.go{background:var(--sun);color:#fff;box-shadow:0 8px 20px rgba(240,100,30,.28)}.go:hover{background:var(--sun-d)}
+.wa{background:#1fa855;color:#fff}
+.hp{position:absolute!important;top:0;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+
+/* review */
+.grp{border:1px solid var(--line);border-radius:16px;padding:6px 18px 8px;margin:0 0 14px}
+.grp header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 6px}
+.grp h3{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.grp h3 .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.edit{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--sun-d);font-weight:600;cursor:pointer;padding:8px 10px;border-radius:10px;min-height:40px}
+.edit:hover{background:var(--tint)}
+.edit .ic{width:17px;height:17px}
+.grp dl{margin:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.grp dt,.grp dd{margin:0;padding:9px 0;border-top:1px solid #f0ebe4;font-size:15px}
+.grp dt{color:var(--muted)}
+.grp dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:600px){.grp dl{grid-template-columns:1fr}.grp dt{padding-bottom:0}.grp dd{border-top:0;padding-top:2px}}
+.status{border-radius:14px;padding:14px 16px;margin:0 0 6px;background:var(--paper)}
+.status.bad{background:#fdeeea;color:#7d2214;display:grid;gap:6px}
+.status .wa{justify-self:start;margin-top:4px}
+.meter{height:8px;border-radius:4px;background:#e4ddd4;overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;width:0;background:var(--sun);border-radius:4px;transition:width .25s}
+
+/* done */
+.done{text-align:center;padding:12px 4px 6px}
+.done .seal{width:96px;height:96px;margin:0 auto}
+.done h2{margin:14px 0 6px!important}
+.done>p{color:var(--muted);margin:0 auto 14px;max-width:44ch}
+.ref{display:inline-flex;align-items:center;gap:10px;background:var(--tint);border:1px dashed #f3b48f;border-radius:12px;padding:10px 18px;font-size:16px;color:var(--ink)}
+.ref b{font-size:22px;letter-spacing:.08em}
+.next{list-style:none;margin:26px auto 18px;padding:0;max-width:520px;display:grid;gap:0;text-align:start}
+.next li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:0 0 18px}
+.next li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:19px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.next .ic{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--paper);color:var(--sun-d)}
+.next b{display:block;font-weight:600}
+.next span{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 20px 40px;display:flex;align-items:center;justify-content:center;gap:8px}
+footer .ic{width:16px;height:16px}
+</style>
+
+<div class="shell">
+  <aside class="side" aria-label="steps">
+    <ol class="rail" id="rail"></ol>
+    <ul class="trust">
+      <li><svg class="ic"><use href="#i-lock"/></svg><span data-k="tr1"></span></li>
+      <li><svg class="ic"><use href="#i-chat"/></svg><span data-k="tr2"></span></li>
+      <li><svg class="ic"><use href="#i-q"/></svg><span data-k="tr3"></span></li>
+    </ul>
+  </aside>
+  <main class="sheet">
+    <div class="mprog"><div class="bars" id="bars"></div><p id="mlabel"></p></div>
+    <form id="f" novalidate></form>
+  </main>
+</div>
+<footer><svg class="ic"><use href="#i-lock"/></svg><span data-k="foot"></span></footer>
+
+<script>
+{
+/* ===== SETTINGS ===== */
+const CFG = {
+  SUPABASE_URL: "https://mzuyvajefqkmaxludijm.supabase.co",
+  SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16dXl2YWplZnFrbWF4bHVkaWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4OTkxNjAsImV4cCI6MjA5NzQ3NTE2MH0.jan4G1SNjITyoNe34OUK-d8GIUQ8XxPQQHy31Ekv9mI", // public anon key: can only ADD requests/files, cannot read them
+  TABLE: "solar_requests",
+  BUCKET: "solar-uploads",
+  WHATSAPP_NUMBER: "",   // optional, e.g. "9665XXXXXXXX" – shows a WhatsApp button after sending
+  BRAND_NAME: ""         // optional name next to the sun mark; empty = no company name
+};
+/* ==================== */
+
+const OK_TYPES=["image/jpeg","image/png","image/webp","image/heic","image/heif","application/pdf"];
+const EXT={jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",heic:"image/heic",heif:"image/heif",pdf:"application/pdf"};
+const MAX_FILE=15*1048576, MAX_RAW_IMG=40*1048576, MAX_PER=10, DKEY="solarQuoteDraft";
+const COL={ctype:"customer_type",map:"map_link",place:"panel_place",roof:"roof_type",own:"ownership",bill:"monthly_bill",hours:"usage_hours",goal:"goals",pay:"payment",time:"start_time"};
+/* visuals per option (same order in both languages): icon name, or a number = level bars, 0 = "don't know" */
+const VIS={
+  ctype:["home","shop","factory","farm","gov","dots"],
+  place:["roof","land","carport","q"],
+  roof:["concrete","metal","q"],
+  own:["key","doc","gov"],
+  hours:["sun","clock","moon","q"],
+  goal:["billdown","bolt","leaf","q"],
+  battery:["yes","no","q"],
+  pay:["wallet","meter","cal","list"],
+  bill:[1,2,3,4,5,6,0],
+  area:[1,2,3,4,0],
+  breaker:[1,2,3,"bolt",0],
+  time:["cal","cal","cal","q"]
+};
+const ROWS=new Set(["bill","area","breaker","pay","time"]);
+const MAXL={bill:6,area:4,breaker:3};
+const roofWhen=a=>a.place===0||a.place===3;
+const PAIRS=[["name","phone"],["email","company"],["region","city"]];
+
+const T={
+ar:{h1:"اطلب عرض سعر <em>لنظام طاقة شمسية</em>",
+intro:"أجب عن أسئلة بسيطة وارفع صورة فاتورة الكهرباء إن وجدت. لا تحتاج أي معرفة فنية، وإذا لم تعرف إجابة اختر «لا أعرف».",
+f1:"حوالي 3 دقائق",f2:"بدون معلومات فنية",f3:"الفاتورة تجعل العرض أدق",
+tr1:"معلوماتك سرية وتُستخدم لإعداد العرض فقط",tr2:"نتواصل معك خلال يوم عمل واحد",tr3:"غير متأكد من إجابة؟ اختر «لا أعرف»",
+foot:"معلوماتك سرية وتُستخدم فقط لإعداد عرض السعر.",
+next:"التالي",back:"السابق",toReview:"مراجعة الطلب",saveBack:"حفظ والعودة للمراجعة",submit:"إرسال الطلب",retry:"إعادة المحاولة",edit:"تعديل",
+req:"هذا الحقل مطلوب",badPhone:"اكتب رقم جوال سعودي صحيح، مثل 05XXXXXXXX",badEmail:"البريد الإلكتروني غير صحيح",
+step:"الخطوة",of:"من",pick:"اختر المنطقة",revStep:"المراجعة",
+choose:"اضغط لاختيار ملفات أو التقاط صورة",types:"صور أو PDF · حتى 10 ملفات · 15 ميجابايت للملف",
+tooMany:"الحد الأقصى 10 ملفات هنا",badType:"نوع ملف غير مدعوم (صور أو PDF فقط)",tooBig:"حجم الملف كبير (الحد 15 ميجابايت)",remove:"حذف",
+rev:"راجع طلبك",revh:"تأكد من المعلومات، ويمكنك تعديل أي قسم قبل الإرسال.",
+filesRow:"الملفات المرفقة",filesVal:(b,p)=>b||p?`${b} فاتورة · ${p} صورة للموقع`:"لا يوجد (سنطلبها منك لاحقاً)",
+uploading:(i,n)=>`جارٍ رفع الملفات: ${i} من ${n}`,saving:"جارٍ إرسال الطلب…",
+failT:"لم يتم الإرسال",failB:"تأكد من اتصال الإنترنت ثم اضغط «إعادة المحاولة». إجاباتك ما زالت محفوظة.",
+doneT:"تم استلام طلبك",doneB:"شكراً لك. وصل طلبك إلى فريق التقدير الفني وسيتواصل معك قريباً.",refL:"رقم الطلب",
+nx:[["مراجعة الطلب","يراجع مهندس التقدير معلوماتك وفواتيرك."],["نتواصل معك","خلال يوم عمل واحد على جوالك أو واتساب."],["عرض السعر","نرسل لك عرضاً مبدئياً يناسب استهلاكك."]],
+wa:"أرسل الطلب عبر واتساب",waFollow:"تواصل معنا على واتساب",waMsg:r=>`السلام عليكم، أرسلت طلب عرض سعر طاقة شمسية. رقم الطلب: ${r}`,
+steps:[
+{t:"عنك",h:"لنتعرف عليك ونتمكن من التواصل معك.",q:[
+ {id:"name",type:"text",l:"الاسم الكامل",req:1,max:120},
+ {id:"phone",type:"tel",l:"رقم الجوال (واتساب)",ph:"05XXXXXXXX",req:1,max:20},
+ {id:"email",type:"email",l:"البريد الإلكتروني",opt:"اختياري"},
+ {id:"company",type:"text",l:"اسم الشركة أو المنشأة",opt:"إن وجد"},
+ {id:"ctype",type:"radio",l:"ما نوع العميل؟",req:1,o:["منزل / فيلا","محل أو مكتب تجاري","مصنع","مزرعة","جهة حكومية","أخرى"]}]},
+{t:"موقع المشروع",h:"أين تريد تركيب النظام الشمسي؟",q:[
+ {id:"region",type:"select",l:"المنطقة",req:1,o:["الرياض","مكة المكرمة","المدينة المنورة","القصيم","المنطقة الشرقية","عسير","تبوك","حائل","الحدود الشمالية","جازان","نجران","الباحة","الجوف"]},
+ {id:"city",type:"text",l:"المدينة والحي",req:1},
+ {id:"map",type:"text",l:"رابط الموقع على خرائط جوجل",opt:"اختياري",h:"افتح خرائط جوجل ← مشاركة ← نسخ الرابط. أو اكتب أقرب معلم.",max:600},
+ {id:"place",type:"radio",l:"أين سيتم تركيب الألواح؟",req:1,o:["على سطح المبنى","على أرض مفتوحة","مظلات مواقف السيارات","لا أعرف"]},
+ {id:"roof",type:"radio",l:"ما نوع السطح؟",req:1,when:roofWhen,o:["خرساني","صاج / ألواح معدنية","لا أعرف"]},
+ {id:"area",type:"radio",l:"ما المساحة المتاحة تقريباً؟",h:"تقدير تقريبي يكفي.",req:1,o:["أقل من 100 م²","100 – 500 م²","500 – 2,000 م²","أكثر من 2,000 م²","لا أعرف"]},
+ {id:"own",type:"radio",l:"هل أنت مالك العقار؟",req:1,o:["نعم، مالك","لا، مستأجر","جهة حكومية / وقف"]}]},
+{t:"استهلاك الكهرباء",h:"يساعدنا هذا على تحديد حجم النظام المناسب لك.",q:[
+ {id:"bill",type:"radio",l:"كم تبلغ فاتورة الكهرباء الشهرية تقريباً؟",h:"انظر إلى آخر فاتورة، وإذا كانت تختلف بين الصيف والشتاء فاختر متوسط الصيف.",req:1,o:["أقل من 500 ريال","500 – 1,500 ريال","1,500 – 5,000 ريال","5,000 – 20,000 ريال","20,000 – 100,000 ريال","أكثر من 100,000 ريال","لا أعرف"]},
+ {id:"hours",type:"radio",l:"متى تستخدم الكهرباء أكثر؟",req:1,o:["نهاراً فقط","نهاراً وليلاً (24 ساعة)","مساءً فقط","لا أعرف"]},
+ {id:"breaker",type:"radio",l:"ما سعة القاطع (العداد)؟",h:"مكتوبة في فاتورة الكهرباء بجانب «سعة القاطع». إذا لم تجدها اختر «لا أعرف».",req:1,o:["أقل من 100 أمبير","100 – 400 أمبير","أكثر من 400 أمبير","لدي محوّل خاص (جهد متوسط)","لا أعرف"]}]},
+{t:"الفواتير والصور",h:"اختياري، لكنه يجعل عرض السعر أدق بكثير. إذا لم تكن متوفرة الآن فلا بأس، سنطلبها منك لاحقاً.",q:[
+ {id:"bills",type:"file",l:"فواتير الكهرباء",h:"صورة واضحة أو PDF، ويُفضّل فاتورة من أشهر الصيف.",ic:"bill"},
+ {id:"photos",type:"file",l:"صور الموقع (السطح أو الأرض)",h:"صور عامة من أكثر من زاوية تساعدنا على تقدير المساحة والظل.",ic:"cam"}]},
+{t:"ماذا تريد؟",h:"آخر خطوة – أخبرنا عن توقعاتك.",q:[
+ {id:"goal",type:"check",l:"ما هدفك من الطاقة الشمسية؟",h:"يمكنك اختيار أكثر من إجابة.",req:1,o:["تقليل فاتورة الكهرباء","كهرباء احتياطية عند الانقطاع","الاستدامة وخفض الانبعاثات","أحتاج لنصيحة"]},
+ {id:"battery",type:"radio",l:"هل تريد بطاريات لتخزين الكهرباء؟",req:1,o:["نعم","لا","لا أعرف"]},
+ {id:"pay",type:"radio",l:"كيف تفضل الدفع؟",req:1,o:["شراء النظام (دفع مقدّم)","دون دفع مقدّم – أدفع مقابل الكهرباء المنتجة فقط","أحتاج تمويلاً","لا أعرف، أرني الخيارات"]},
+ {id:"time",type:"radio",l:"متى تريد البدء؟",req:1,o:["خلال شهر","من 1 إلى 3 أشهر","من 3 إلى 6 أشهر","ما زلت أستكشف فقط"]},
+ {id:"notes",type:"textarea",l:"هل لديك أي ملاحظات أو أسئلة؟",opt:"اختياري"}]}
+]},
+en:{h1:"Request a quotation for <em>a solar system</em>",
+intro:"Answer a few simple questions and upload your electricity bill if you have it. No technical knowledge needed – if you don't know an answer, pick “I don't know”.",
+f1:"About 3 minutes",f2:"No technical knowledge",f3:"A bill makes the quote more accurate",
+tr1:"Your details are confidential and used only for your quote",tr2:"We contact you within one business day",tr3:"Not sure about an answer? Pick “I don't know”",
+foot:"Your information is confidential and used only to prepare your quotation.",
+next:"Next",back:"Back",toReview:"Review my request",saveBack:"Save and back to review",submit:"Send request",retry:"Try again",edit:"Edit",
+req:"This field is required",badPhone:"Enter a valid Saudi mobile number, e.g. 05XXXXXXXX",badEmail:"This email address isn't valid",
+step:"Step",of:"of",pick:"Choose a region",revStep:"Review",
+choose:"Tap to choose files or take a photo",types:"Photos or PDF · up to 10 files · 15 MB each",
+tooMany:"Maximum 10 files here",badType:"File type not supported (photos or PDF only)",tooBig:"File is too large (15 MB max)",remove:"Remove",
+rev:"Review your request",revh:"Check the details – you can edit any section before sending.",
+filesRow:"Attached files",filesVal:(b,p)=>b||p?`${b} bill(s) · ${p} site photo(s)`:"None (we'll ask for them later)",
+uploading:(i,n)=>`Uploading files: ${i} of ${n}`,saving:"Sending your request…",
+failT:"Not sent",failB:"Check your internet connection, then press “Try again”. Your answers are still here.",
+doneT:"Request received",doneB:"Thank you. Your request has reached our technical estimation team and we'll be in touch soon.",refL:"Request number",
+nx:[["We review it","An estimation engineer checks your details and bills."],["We contact you","Within one business day, by phone or WhatsApp."],["Your quotation","We send a preliminary offer sized to your use."]],
+wa:"Send the request on WhatsApp",waFollow:"Message us on WhatsApp",waMsg:r=>`Hello, I sent a solar quotation request. Request number: ${r}`,
+steps:[
+{t:"About you",h:"So we know who to contact.",q:[
+ {id:"name",type:"text",l:"Full name",req:1,max:120},
+ {id:"phone",type:"tel",l:"Mobile number (WhatsApp)",ph:"05XXXXXXXX",req:1,max:20},
+ {id:"email",type:"email",l:"Email",opt:"optional"},
+ {id:"company",type:"text",l:"Company or establishment",opt:"if any"},
+ {id:"ctype",type:"radio",l:"What type of customer are you?",req:1,o:["Home / villa","Shop, office or commercial building","Factory","Farm","Government entity","Other"]}]},
+{t:"Project location",h:"Where do you want the solar system installed?",q:[
+ {id:"region",type:"select",l:"Region",req:1,o:["Riyadh","Makkah","Madinah","Qassim","Eastern Province","Asir","Tabuk","Hail","Northern Borders","Jazan","Najran","Al-Baha","Al-Jouf"]},
+ {id:"city",type:"text",l:"City and district",req:1},
+ {id:"map",type:"text",l:"Google Maps link",opt:"optional",h:"Open Google Maps → Share → copy the link. Or write the nearest landmark.",max:600},
+ {id:"place",type:"radio",l:"Where will the panels go?",req:1,o:["On the building roof","On open land","Over car parking (shades)","I don't know"]},
+ {id:"roof",type:"radio",l:"What type of roof is it?",req:1,when:roofWhen,o:["Concrete","Metal sheet","I don't know"]},
+ {id:"area",type:"radio",l:"Roughly how much space is available?",h:"A rough guess is fine.",req:1,o:["Under 100 m²","100 – 500 m²","500 – 2,000 m²","Over 2,000 m²","I don't know"]},
+ {id:"own",type:"radio",l:"Do you own the property?",req:1,o:["Yes, I own it","No, I rent it","Government / endowment"]}]},
+{t:"Electricity use",h:"This helps us choose the right system size for you.",q:[
+ {id:"bill",type:"radio",l:"About how much is your monthly electricity bill?",h:"Look at your latest bill. If it changes between summer and winter, pick the summer average.",req:1,o:["Under SAR 500","SAR 500 – 1,500","SAR 1,500 – 5,000","SAR 5,000 – 20,000","SAR 20,000 – 100,000","Over SAR 100,000","I don't know"]},
+ {id:"hours",type:"radio",l:"When do you use the most electricity?",req:1,o:["Daytime only","Day and night (24 hours)","Evening only","I don't know"]},
+ {id:"breaker",type:"radio",l:"What is the breaker (meter) capacity?",h:"It's printed on your electricity bill as “breaker capacity”. If you can't find it, pick “I don't know”.",req:1,o:["Under 100 A","100 – 400 A","Over 400 A","Own transformer (medium voltage)","I don't know"]}]},
+{t:"Bills and photos",h:"Optional, but it makes the quotation much more accurate. If you don't have them now, that's fine – we'll ask later.",q:[
+ {id:"bills",type:"file",l:"Electricity bills",h:"A clear photo or PDF, ideally a summer bill.",ic:"bill"},
+ {id:"photos",type:"file",l:"Site photos (roof or land)",h:"General photos from a few angles help us judge space and shading.",ic:"cam"}]},
+{t:"What do you want?",h:"Last step – tell us your expectations.",q:[
+ {id:"goal",type:"check",l:"What is your goal with solar?",h:"Choose all that apply.",req:1,o:["Lower my electricity bill","Backup power during outages","Sustainability / lower emissions","I don't know, I need advice"]},
+ {id:"battery",type:"radio",l:"Do you want batteries to store electricity?",req:1,o:["Yes","No","I don't know"]},
+ {id:"pay",type:"radio",l:"How would you prefer to pay?",req:1,o:["Buy the system (upfront payment)","No upfront cost – I pay only for the electricity produced","I need financing","I don't know, show me options"]},
+ {id:"time",type:"radio",l:"When do you want to start?",req:1,o:["Within a month","1 – 3 months","3 – 6 months","Just exploring"]},
+ {id:"notes",type:"textarea",l:"Any notes or questions?",opt:"optional"}]}
+]}};
+
+const qs=new URLSearchParams(location.search);
+let lang=qs.get("lang")==="en"?"en":"ar", step=0, maxStep=0, ans={}, done=null, sending=false, seq=0, back2rev=false;
+const files={bills:[],photos:[]};
+const reqId=uuid(), REF=reqId.slice(0,8).toUpperCase();
+const f=document.getElementById("f"), $=s=>document.querySelector(s);
+const t=()=>T[lang], S=()=>t().steps, allQ=l=>T[l].steps.flatMap(s=>s.q);
+const vis=q=>!q.when||q.when(ans);
+const isEmpty=v=>v==null||v===""||(Array.isArray(v)&&!v.length);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=s=>String(s||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0);
+const normPhone=v=>digits(v).replace(/[\s\-()]/g,"");
+const mb=n=>n<1048576?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(1)+" MB";
+const ic=(n,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const top=()=>{const el=window.innerWidth<=900?$(".sheet"):document.body;window.scrollTo({top:el===document.body?0:el.getBoundingClientRect().top+scrollY-8,behavior:"smooth"})};
+const waLink=txt=>`https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`;
+
+function uuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+try{const d=JSON.parse(localStorage.getItem(DKEY)||"null");if(d&&d.ans){ans=d.ans;if(!qs.get("lang")&&d.lang)lang=d.lang}}catch(e){}
+function keep(){try{localStorage.setItem(DKEY,JSON.stringify({lang,ans}))}catch(e){}}
+
+function applyLang(){
+  const de=document.documentElement;de.lang=lang;de.dir=lang==="ar"?"rtl":"ltr";
+  $("#lang").textContent=lang==="ar"?"English":"العربية";
+  document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t()[e.dataset.k]);
+  $("#h1").innerHTML=t().h1;
+  $("#brand").textContent=CFG.BRAND_NAME;
+  document.title=(lang==="ar"?"طلب عرض سعر – طاقة شمسية":"Solar Quotation Request")+(CFG.BRAND_NAME?" | "+CFG.BRAND_NAME:"");
+}
+function progress(){
+  const n=S().length, cur=done?n+1:step;
+  const names=[...S().map(s=>s.t),t().revStep];
+  $("#rail").innerHTML=names.map((nm,i)=>{
+    const cls=i<cur?"past":i===cur?"now":"";
+    const can=!done&&!sending&&i<=maxStep&&i!==cur;
+    return `<li><button type="button" class="${cls}" ${can?`data-go="${i}"`:"disabled"} ${i===cur?'aria-current="step"':""}><span class="n">${i<cur?ic("check"):i+1}</span><span>${nm}</span></button></li>`;
+  }).join("");
+  $("#bars").innerHTML=names.map((_,i)=>`<i class="${i<cur?"past":i===cur?"on":""}"></i>`).join("");
+  $("#mlabel").innerHTML=done?"":step<n?`${t().step} ${step+1} ${t().of} ${n} · <b>${esc(names[step])}</b>`:`<b>${esc(t().revStep)}</b>`;
+}
+function save(){
+  if(done||step>=S().length)return;
+  S()[step].q.forEach(q=>{
+    if(q.type==="file")return;
+    if(q.type==="check")ans[q.id]=[...f.querySelectorAll(`[name="${q.id}"]:checked`)].map(i=>+i.value);
+    else if(q.type==="radio"){const c=f.querySelector(`[name="${q.id}"]:checked`);ans[q.id]=c?+c.value:null}
+    else{const e=f.querySelector(`[name="${q.id}"]`);if(e)ans[q.id]=e.value.trim()}
+  });
+  keep();
+}
+function visual(q,i){
+  const v=(VIS[q.id]||[])[i];
+  if(v===undefined)return "";
+  if(v===0)return ic("q");
+  if(typeof v==="number"){const m=MAXL[q.id]||v;return `<span class="lvl" aria-hidden="true">${Array.from({length:m},(_,k)=>`<i class="${k<v?"on":""}" style="height:${35+65*(k+1)/m}%"></i>`).join("")}</span>`}
+  return ic(v);
+}
+function qhtml(q){
+  const v=ans[q.id];let inner="";
+  if(q.type==="radio"||q.type==="check"){
+    const tp=q.type==="radio"?"radio":"checkbox", lay=ROWS.has(q.id)?"rows":"tiles";
+    inner=`<div class="opts ${lay}" role="${tp==="radio"?"radiogroup":"group"}" aria-labelledby="l-${q.id}">${q.o.map((o,i)=>`<label class="opt"><input type="${tp}" name="${q.id}" value="${i}" ${(tp==="radio"?v===i:(v||[]).includes(i))?"checked":""}><span class="oc">${visual(q,i)}<b>${o}</b><span class="tick">${ic("check")}</span></span></label>`).join("")}</div>`;
+  }else if(q.type==="select"){
+    inner=`<select name="${q.id}" id="i-${q.id}"><option value="">${t().pick}</option>${q.o.map((o,i)=>`<option value="${i}" ${!isEmpty(v)&&+v===i?"selected":""}>${o}</option>`).join("")}</select>`;
+  }else if(q.type==="textarea"){
+    inner=`<textarea name="${q.id}" id="i-${q.id}" rows="3" maxlength="2000">${esc(v||"")}</textarea>`;
+  }else if(q.type==="file"){
+    inner=`<label class="drop"><input type="file" multiple accept="image/*,application/pdf" data-kind="${q.id}" aria-labelledby="l-${q.id}"><span class="bubble">${ic(q.ic)}</span><span><b>${t().choose}</b><small>${t().types}</small></span></label><ul class="files" id="list-${q.id}"></ul>`;
+  }else{
+    const ltr=q.type!=="text"||q.id==="map", tp=q.type==="tel"?"tel":q.type==="email"?"email":"text";
+    const ac=q.id==="name"?"name":q.type==="tel"?"tel":q.type==="email"?"email":q.id==="company"?"organization":"off";
+    inner=`<input type="${tp}" name="${q.id}" id="i-${q.id}" value="${esc(v||"")}" maxlength="${q.max||160}" autocomplete="${ac}" ${q.ph?`placeholder="${q.ph}"`:""} ${ltr?'dir="ltr"':""} ${tp==="tel"?'inputmode="tel"':""}>`;
+  }
+  const group=q.type==="radio"||q.type==="check"||q.type==="file";
+  const label=`${q.l}${q.req?' <span class="req" aria-hidden="true">*</span>':""}${q.opt?` <span class="h" style="font-weight:400">(${q.opt})</span>`:""}`;
+  const lab=group?`<p class="t" id="l-${q.id}">${label}</p>`:`<label class="t" for="i-${q.id}">${label}</label>`;
+  return `<div class="q" data-id="${q.id}">${lab}${q.h?`<p class="h">${q.h}</p>`:""}${inner}<div class="err" role="alert"></div></div>`;
+}
+function stepHtml(s){
+  const ids=s.q.map(q=>q.id);let out="",used=new Set();
+  s.q.forEach(q=>{
+    if(used.has(q.id))return;
+    const pair=PAIRS.find(p=>p[0]===q.id&&ids.includes(p[1]));
+    if(pair){const q2=s.q.find(x=>x.id===pair[1]);used.add(q2.id);out+=`<div class="duo">${qhtml(q)}${qhtml(q2)}</div>`}
+    else out+=qhtml(q);
+  });
+  return out;
+}
+function applyWhen(){(S()[step]?.q||[]).forEach(q=>{if(!q.when)return;const el=f.querySelector(`.q[data-id="${q.id}"]`);if(el)el.hidden=!q.when(ans)})}
+
+function render(){
+  applyLang();progress();
+  if(done)return success();
+  if(step>=S().length)return review();
+  const s=S()[step], last=step===S().length-1;
+  const nxt=back2rev?t().saveBack:last?t().toReview:t().next;
+  f.innerHTML=`<p class="kick">${t().step} ${step+1} ${t().of} ${S().length}</p><h2>${s.t}</h2><p class="hint">${s.h}</p>${stepHtml(s)}
+  <div class="nav"><button type="button" class="b ghost" id="bk" ${step?"":'style="visibility:hidden"'}>${t().back}</button><button type="button" class="b pri" id="nx">${nxt}${ic("arrow","fwd")}</button></div>`;
+  applyWhen();
+  s.q.filter(q=>q.type==="file").forEach(q=>drawFiles(q.id));
+  $("#bk").onclick=()=>{save();back2rev=false;step--;render();top()};
+  $("#nx").onclick=()=>{save();if(validate()){step=back2rev?S().length:step+1;back2rev=false;maxStep=Math.max(maxStep,step);render();top()}};
+}
+function check(q){
+  const v=ans[q.id];
+  if(q.type==="file"||!vis(q))return "";
+  if(q.req&&isEmpty(v))return t().req;
+  if(q.id==="name"&&v.length<2)return t().req;
+  if(q.id==="phone"){const p=normPhone(v);if(!/^(\+?966|0)?5\d{8}$/.test(p))return t().badPhone;ans.phone=p}
+  if(q.type==="email"&&!isEmpty(v)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return t().badEmail;
+  return "";
+}
+function validate(){
+  let first=null;
+  S()[step].q.forEach(q=>{
+    if(q.type==="file"||!vis(q))return;
+    const msg=check(q), el=f.querySelector(`.q[data-id="${q.id}"]`);
+    el.classList.toggle("bad",!!msg);el.querySelector(".err").textContent=msg;
+    if(msg&&!first)first=el;
+  });
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});const i=first.querySelector("input,select,textarea");i&&i.focus({preventScroll:true})}
+  else keep();
+  return !first;
+}
+
+/* ---- files ---- */
+function ftype(file){
+  const tp=(file.type||"").toLowerCase();
+  if(OK_TYPES.includes(tp))return tp;
+  if(tp==="image/jpg"||tp==="image/pjpeg")return "image/jpeg";
+  return EXT[(file.name.split(".").pop()||"").toLowerCase()]||"";
+}
+function addFiles(inp,list0){
+  const kind=inp.dataset.kind, list=files[kind], q=inp.closest(".q");let msg="";
+  for(const file of (list0||inp.files)){
+    if(list.length>=MAX_PER){msg=t().tooMany;break}
+    const type=ftype(file);
+    if(!type){msg=t().badType;continue}
+    const squeeze=/^image\/(jpeg|png|webp)$/.test(type);
+    if(file.size>(squeeze?MAX_RAW_IMG:MAX_FILE)){msg=t().tooBig;continue}
+    list.push({file,type,name:file.name||"file",url:squeeze?URL.createObjectURL(file):"",path:null});
+  }
+  inp.value="";
+  q.classList.toggle("bad",!!msg);q.querySelector(".err").textContent=msg;
+  drawFiles(kind);
+}
+function drawFiles(kind){
+  const ul=document.getElementById("list-"+kind);if(!ul)return;
+  ul.innerHTML=files[kind].map((x,i)=>`<li><div class="th">${x.url?`<img src="${x.url}" alt="">`:(x.type==="application/pdf"?"PDF":"IMG")}</div><div class="meta"><span class="fn" dir="auto">${esc(x.name)}</span><span class="fs" dir="ltr">${mb(x.file.size)}</span></div><button type="button" class="rm" data-kind="${kind}" data-i="${i}" aria-label="${t().remove}">×</button></li>`).join("");
+}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"))};im.src=u})}
+async function prep(x){ // shrink big phone photos so uploads are fast on mobile data
+  if(!/^image\/(jpeg|png|webp)$/.test(x.type)||x.file.size<1.5*1048576)return x.file;
+  try{
+    const im=await loadImg(x.file), k=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
+    return b&&b.size<x.file.size?b:x.file;
+  }catch(e){return x.file}
+}
+function put(path,blob,type,onp){return new Promise((res,rej)=>{
+  const r=new XMLHttpRequest();
+  r.open("POST",`${CFG.SUPABASE_URL}/storage/v1/object/${CFG.BUCKET}/${path}`);
+  r.setRequestHeader("apikey",CFG.SUPABASE_KEY);r.setRequestHeader("Authorization","Bearer "+CFG.SUPABASE_KEY);
+  r.setRequestHeader("Content-Type",type);r.setRequestHeader("x-upsert","false");
+  r.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};
+  r.onload=()=>(r.status<300||/duplicate|already exists/i.test(r.responseText))?res():rej(new Error("upload "+r.status+" "+r.responseText));
+  r.onerror=()=>rej(new Error("network"));r.timeout=180000;r.ontimeout=()=>rej(new Error("timeout"));
+  r.send(blob);
+})}
+
+/* ---- review & send ---- */
+function val(q,l){
+  const v=ans[q.id];
+  if(isEmpty(v))return "—";
+  if(q.type==="check")return v.map(i=>q.o[i]).join(l==="ar"?"، ":", ");
+  if(q.type==="radio"||q.type==="select")return q.o[+v]??"—";
+  return String(v);
+}
+const summary=()=>`*Solar quotation request* (Ref ${REF})\n`+allQ("en").filter(q=>q.type!=="file"&&vis(q)).map(q=>`• ${q.l}: ${val(q,"en")}`).join("\n");
+
+function review(){
+  const nb=files.bills.length,np=files.photos.length;
+  const groups=S().map((s,si)=>{
+    const rows=s.q.filter(q=>vis(q)&&q.type!=="file").map(q=>`<dt>${q.l}</dt><dd dir="auto">${esc(val(q,lang))}</dd>`).join("")
+      +(s.q.some(q=>q.type==="file")?`<dt>${t().filesRow}</dt><dd>${t().filesVal(nb,np)}</dd>`:"");
+    return `<section class="grp"><header><h3><span class="num">${si+1}</span>${s.t}</h3><button type="button" class="edit" data-edit="${si}">${ic("edit")}${t().edit}</button></header><dl>${rows}</dl></section>`;
+  }).join("");
+  f.innerHTML=`<p class="kick">${t().revStep}</p><h2>${t().rev}</h2><p class="hint">${t().revh}</p>${groups}
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div id="status" class="status" hidden></div>
+  <div class="nav"><button type="button" class="b ghost" id="bk">${t().back}</button><button type="button" class="b go" id="sb">${t().submit}${ic("arrow","fwd")}</button></div>`;
+  $("#bk").onclick=()=>{step--;render();top()};
+  $("#sb").onclick=send;
+}
+function firstGap(){ // safety net: any required answer still missing?
+  for(let si=0;si<S().length;si++)for(const q of S()[si].q)if(check(q))return si;
+  return -1;
+}
+function prog(el,label,p){el.innerHTML=`<span>${label}</span><div class="meter"><i style="width:${Math.round(p*100)}%"></i></div>`}
+async function insert(){
+  const row={id:reqId,lang};
+  allQ("en").forEach(q=>{
+    if(q.type==="file")return;
+    const col=COL[q.id]||q.id, v=vis(q)?ans[q.id]:null;
+    if(isEmpty(v)){row[col]=q.type==="check"?[]:null;return}
+    row[col]=q.type==="check"?v.map(i=>q.o[i]):(q.type==="radio"||q.type==="select")?q.o[+v]:String(v).slice(0,q.type==="textarea"?2000:(q.max||160));
+  });
+  row.files=[...files.bills,...files.photos].filter(x=>x.path).map(x=>({path:x.path,kind:x.kind,name:x.name.slice(0,120),size:x.size,type:x.ctype}));
+  const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/${CFG.TABLE}`,{method:"POST",headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+  if(!r.ok&&r.status!==409)throw new Error("insert "+r.status+" "+await r.text());
+}
+async function send(){
+  if(sending)return;
+  const gap=firstGap();
+  if(gap>=0){step=gap;render();validate();return}
+  const hp=f.querySelector(".hp");
+  if(hp&&hp.value){done={ref:REF};return render()}
+  sending=true;progress();
+  const sb=$("#sb"),bk=$("#bk"),st=$("#status");
+  sb.disabled=bk.disabled=true;f.querySelectorAll(".edit").forEach(b=>b.disabled=true);
+  st.hidden=false;st.className="status";
+  const all=[...files.bills.map(x=>[x,"bill"]),...files.photos.map(x=>[x,"site"])];
+  try{
+    for(let i=0;i<all.length;i++){
+      const [x,kind]=all[i];if(x.path)continue;
+      const lbl=t().uploading(i+1,all.length);prog(st,lbl,i/all.length);
+      const blob=await prep(x), type=blob===x.file?x.type:"image/jpeg";
+      const ext=type==="application/pdf"?"pdf":type.split("/")[1].replace("jpeg","jpg");
+      const path=`${reqId}/${kind}-${String(++seq).padStart(2,"0")}.${ext}`;
+      await put(path,blob,type,p=>prog(st,lbl,(i+p)/all.length));
+      Object.assign(x,{path,kind,size:blob.size,ctype:type});
+    }
+    prog(st,t().saving,1);
+    await insert();
+    done={ref:REF};sending=false;
+    try{localStorage.removeItem(DKEY)}catch(e){}
+    render();top();
+  }catch(err){
+    console.error(err);sending=false;progress();
+    sb.disabled=bk.disabled=false;f.querySelectorAll(".edit").forEach(b=>b.disabled=false);
+    sb.innerHTML=t().retry;
+    st.className="status bad";
+    st.innerHTML=`<b>${t().failT}</b><span>${t().failB}</span>`+(CFG.WHATSAPP_NUMBER?`<a class="b wa" href="${waLink(summary())}" target="_blank" rel="noopener">${t().wa}</a>`:"");
+  }
+}
+function success(){
+  f.innerHTML=`<div class="done" role="status">
+  <svg class="seal" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#fff1e6"/><g stroke="#ffb22e" stroke-width="3" stroke-linecap="round"><path d="M48 6v7M48 83v7M6 48h7M83 48h7M18 18l5 5M73 73l5 5M18 78l5-5M73 23l5-5"/></g><circle cx="48" cy="48" r="26" fill="#f0641e"/><path d="M37 49l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>${t().doneT}</h2><p>${t().doneB}</p>
+  <div class="ref">${t().refL} <b dir="ltr">${done.ref}</b></div>
+  <ol class="next">${t().nx.map(([a,b],i)=>`<li>${ic(["bill","chat","yes"][i])}<div><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol>
+  ${CFG.WHATSAPP_NUMBER?`<a class="b wa" href="${waLink(t().waMsg(done.ref))}" target="_blank" rel="noopener">${t().waFollow}</a>`:""}</div>`;
+}
+
+f.addEventListener("submit",e=>e.preventDefault());
+f.addEventListener("change",e=>{
+  if(e.target.matches('input[type=file]'))return addFiles(e.target);
+  if(done||step>=S().length)return;
+  save();applyWhen();
+  const q=e.target.closest(".q");if(q&&q.classList.contains("bad")){q.classList.remove("bad");q.querySelector(".err").textContent=""}
+});
+f.addEventListener("click",e=>{
+  const rm=e.target.closest(".rm");
+  if(rm){const [x]=files[rm.dataset.kind].splice(+rm.dataset.i,1);if(x&&x.url)URL.revokeObjectURL(x.url);drawFiles(rm.dataset.kind);return}
+  const ed=e.target.closest("[data-edit]");
+  if(ed&&!sending){step=+ed.dataset.edit;back2rev=true;render();top()}
+});
+["dragenter","dragover"].forEach(ev=>f.addEventListener(ev,e=>{const d=e.target.closest&&e.target.closest(".drop");if(d){e.preventDefault();d.classList.add("over")}}));
+["dragleave","drop"].forEach(ev=>f.addEventListener(ev,e=>{const d=e.target.closest&&e.target.closest(".drop");if(d)d.classList.remove("over")}));
+f.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest(".drop");if(!d)return;e.preventDefault();addFiles(d.querySelector("input"),e.dataTransfer.files)});
+$("#rail").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b||sending)return;save();back2rev=false;step=+b.dataset.go;render();top()});
+$("#lang").onclick=()=>{if(sending)return;save();lang=lang==="ar"?"en":"ar";keep();render()};
+render();
+}
+</script>
+</body>
+</html>

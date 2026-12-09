@@ -308,6 +308,7 @@ footer .ic{width:16px;height:16px}
 const CFG = {
   SUPABASE_URL: "https://mzuyvajefqkmaxludijm.supabase.co",
   SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16dXl2YWplZnFrbWF4bHVkaWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4OTkxNjAsImV4cCI6MjA5NzQ3NTE2MH0.jan4G1SNjITyoNe34OUK-d8GIUQ8XxPQQHy31Ekv9mI", // public anon key: can only ADD requests/files, cannot read them
+  SCHEMA: "solar",        // own section in the database, apart from the AQ dashboard tables
   TABLE: "solar_requests",
   BUCKET: "solar-uploads",
   WHATSAPP_NUMBER: "",   // optional, e.g. "9665XXXXXXXX" – shows a WhatsApp button after sending
@@ -647,7 +648,7 @@ async function insert(){
     row[col]=q.type==="check"?v.map(i=>q.o[i]):(q.type==="radio"||q.type==="select")?q.o[+v]:String(v).slice(0,q.type==="textarea"?2000:(q.max||160));
   });
   row.files=[...files.bills,...files.photos].filter(x=>x.path).map(x=>({path:x.path,kind:x.kind,name:x.name.slice(0,120),size:x.size,type:x.ctype}));
-  const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/${CFG.TABLE}`,{method:"POST",headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+  const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/${CFG.TABLE}`,{method:"POST",headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json","Content-Profile":CFG.SCHEMA,Prefer:"return=minimal"},body:JSON.stringify(row)});
   if(!r.ok&&r.status!==409)throw new Error("insert "+r.status+" "+await r.text());
 }
 async function send(){
